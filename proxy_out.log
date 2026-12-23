@@ -1,0 +1,3 @@
+MITM proxy on 127.0.0.1:8899 allow={'auth.llc-prod.vgwgames.com'}
+CONNECT unleash.llc-prod.vgwgames.com:443
+CONNECT i.clarity.ms:443

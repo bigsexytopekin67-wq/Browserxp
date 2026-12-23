@@ -1,0 +1,5 @@
+Support Windows-protected local EVS accounts for automatic signing
+
+Read the project-local evs_account.txt in a DPAPI CurrentUser format while retaining support for the original key=value account files and the existing lookup order. Defer loading the account until EVS needs to retry, so valid signatures and cached sessions do not require decryption.
+
+Verified that the local protected copy matches the external configuration and that a simulated session failure reaches the signing retry and verification without access to D:. Confirmed that only the current user has file access, Git ignores the account file, and neither the packaged nor installed application contains it. The normal signing command verified the existing streaming signature.

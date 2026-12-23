@@ -1,0 +1,15 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Test login</title></head>
+<body>
+<h1>Test login</h1>
+<form id="f">
+  <input type="email" id="u" name="email" placeholder="email" autocomplete="username"><br><br>
+  <input type="password" id="p" name="password" placeholder="password" autocomplete="current-password"><br><br>
+  <button type="submit" id="s">Sign in</button>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>

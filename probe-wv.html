@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>wv probe</title>
+<pre id="out"></pre>
+<script>
+const out = document.getElementById('out');
+function log(s) { out.textContent += s + '\n'; console.log('PROBE ' + s); try { fetch('/wvmsg', { method: 'POST', body: 'LOG ' + s }); } catch (e) {} }
+const WIDEVINE_SYSID = [0xed,0xef,0x8b,0xba,0x97,0x4d,0xfa,0x4c,0xe8,0x9d,0x61,0x6f,0x24,0x17,0x1e,0x64];
+function fakePssh() {
+  const b64 = 'AAAANHBzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAABQIARIQAAAAAAPSZ0kAAAAAAAAAAA==';
+  const s = atob(b64);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+const base = {
+  videoCapabilities: [{ contentType: 'video/mp4; codecs="avc1.42E01E"' }],
+  audioCapabilities: [{ contentType: 'audio/mp4; codecs="mp4a.40.2"' }],
+  persistentState: 'required',
+  sessionTypes: ['temporary']
+};
+const variants = [
+  { name: 'optional', extra: { distinctiveIdentifier: 'optional' } },
+  { name: 'absent',   extra: {} }
+];
+(async () => {
+  for (const v of variants) {
+    try {
+      const cfg = Object.assign({}, base, v.extra);
+      const access = await navigator.requestMediaKeySystemAccess('com.widevine.alpha', [cfg]);
+      const c = access.getConfiguration();
+      log(v.name + ' access OK final.distinctiveIdentifier=' + c.distinctiveIdentifier);
+      const mk = await access.createMediaKeys();
+      log(v.name + ' mediaKeys OK');
+      const sess = mk.createSession('temporary');
+      sess.addEventListener('message', e => {
+        log(v.name + ' MSG type=' + e.messageType + ' len=' + e.message.byteLength);
+        try {
+          var u8 = new Uint8Array(e.message);
+          var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+          fetch('/wvmsg', { method: 'POST', body: JSON.stringify({ variant: v.name, type: e.messageType, len: e.message.byteLength, b64: btoa(s) }) });
+        } catch (err) { log(v.name + ' POSTERR ' + err); }
+      });
+      await sess.generateRequest('cenc', fakePssh());
+      log(v.name + ' generateRequest done');
+    } catch (e) {
+      log(v.name + ' FAIL ' + String(e));
+    }
+  }
+  log('DONE');
+})();
+</script>

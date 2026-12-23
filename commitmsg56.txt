@@ -1,0 +1,7 @@
+Redesign about:payments around a searchable, single-column card list.
+
+Replace the split sidebar and permanent details pane with rounded plum panels, a sticky search field, an outlined Add button and compact card rows. Use local network artwork, optional labels, masked trailing digits, MM/YY expiry and the vault's actual CVC flag. Put one Google Pay management link beside the save/fill switch. Give each card a three-dot menu that can open above or below its button, plus dialogs for adding a card, showing and hiding individual secrets, and confirming deletion. Clear the form and revealed fields when their dialogs close.
+
+Keep the existing photonPay bridge and encrypted vault format. Move checkout detection inside the preload's HTTP(S) guard so focusing or submitting Photon's own Add card form cannot open the checkout picker or trigger a second save prompt.
+
+Verified JavaScript syntax and git diff --check. Tested the source and packaged payment page in Photon's Electron runtime with synthetic records in an isolated profile, covering search, masked details, CVC status, separate reveals, duplicate and invalid submissions, add, cancel, both deletion paths, empty state, autofill settings, the Wallet link and menu positioning at desktop and narrow widths. Confirmed that checkout events fired on a mock HTTPS checkout and stayed quiet on the local manager.

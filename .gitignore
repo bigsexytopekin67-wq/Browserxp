@@ -1,0 +1,14 @@
+node_modules/
+electron-dist/
+dist/
+evs_account.txt
+.chrome-debug/
+adblock-status.json
+yt-status.json
+*.log
+third-party/*.exe
+third-party/SumatraPDF-settings.txt
+third-party/sumatrapdfcache/
+third-party/qbittorrent/
+third-party/libreoffice/
+!extensions/*/dist/

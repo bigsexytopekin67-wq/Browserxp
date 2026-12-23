@@ -1,0 +1,106 @@
+{
+  "name": "photon-browser",
+  "productName": "Photon Browser",
+  "version": "1.0.0",
+  "description": "A tabbed Electron 44 browser with Chrome-extension support and a custom HEVC software-capable Electron build",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win --x64 --dir && node scripts/evs-sign.js dist/win-unpacked && electron-builder --win --x64 --prepackaged dist/win-unpacked",
+    "check-codecs": "electron . --check-codecs",
+    "verify-hevc": "electron . --check-codecs"
+  },
+  "devDependencies": {
+    "electron": "44.4.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.photon.browser",
+    "productName": "Photon Browser",
+    "electronDist": "./electron-dist",
+    "afterPack": "./scripts/extension-index.cjs",
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "files": [
+      "main.js",
+      "browser/**/*.js",
+      "ProtonLocation/location.js",
+      "preload.js",
+      "preload-tasks.js",
+      "preload-sb-compat.js",
+      "preload-tv.js",
+      "preload-view.js",
+      "preload-lo.js",
+      "preload-hsearch.js",
+      "spell-engine.js",
+      "spell-worker.js",
+      "renderer/**/*",
+      "pages/**/*",
+      "extensions/**/*",
+      "settings-seed/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "extensions/**/*",
+      "settings-seed/**/*",
+      "spell-engine.js",
+      "spell-worker.js",
+      "node_modules/hunspell-spellchecker/**",
+      "node_modules/dictionary-en/**"
+    ],
+    "extraResources": [
+      {
+        "from": "proxy/",
+        "to": "proxy/",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "third-party/",
+        "to": "bin/",
+        "filter": [
+          "yt-dlp.exe",
+          "ffmpeg.exe",
+          "SumatraPDF.exe"
+        ]
+      },
+      {
+        "from": "third-party/qbittorrent/",
+        "to": "bin/qbittorrent/",
+        "filter": [
+          "**/*",
+          "!profile/**"
+        ]
+      },
+      {
+        "from": "scripts/",
+        "to": "voice-script/",
+        "filter": [
+          "voice-listen.py",
+          "voice-whisper.py",
+          "voice-worker.py"
+        ]
+      },
+      {
+        "from": "third-party/libreoffice/",
+        "to": "libreoffice/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@ghostery/adblocker": "^2.18.2",
+    "@ghostery/adblocker-electron": "^2.18.2",
+    "dictionary-en": "^4.0.0",
+    "hunspell-spellchecker": "^1.0.2",
+    "mmdb-lib": "3.0.5"
+  }
+}
